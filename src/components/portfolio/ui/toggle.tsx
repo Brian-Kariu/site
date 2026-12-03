@@ -29,9 +29,11 @@ const Toggle = () => {
 
 	return (
 		<Button
-			variant='ghost'
+			variant='noShadow'
+			size='icon'
 			onClick={toggleMode}
-			className='relative overflow-hidden items-center justify-center'
+			aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+			className='relative my-2 overflow-hidden bg-white text-black dark:bg-card dark:text-white dark:border-white [&_svg]:size-5'
 		>
 			<motion.div
 				initial={{ y: 0, opacity: 1 }}
@@ -39,7 +41,7 @@ const Toggle = () => {
 				transition={{ duration: 0.5, ease: 'easeInOut' }}
 				className='absolute'
 			>
-				<Sun />
+				<Sun aria-hidden='true' />
 			</motion.div>
 
 			<motion.div
@@ -48,7 +50,7 @@ const Toggle = () => {
 				transition={{ duration: 0.5, ease: 'easeInOut' }}
 				className='absolute'
 			>
-				<Moon color='white' />
+				<Moon aria-hidden='true' />
 			</motion.div>
 		</Button>
 	)

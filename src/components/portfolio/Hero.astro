@@ -1,54 +1,10 @@
 ---
 import heroImage from '../../assets/images/workspace_banner.png'
-import { Button } from '@/components/ui.astro/button.tsx'
 import { Image } from 'astro:assets'
-import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
 import data from '@/data/data.json'
 
 import Social from '@/components/portfolio/ui/Social'
 
-const containerVariants = {
-	hidden: { opacity: 0 },
-	visible: {
-		opacity: 1,
-		transition: {
-			staggerChildren: 0.2,
-			delayChildren: 0.3
-		}
-	}
-}
-
-const itemVariants = {
-	hidden: { y: 20, opacity: 0 },
-	visible: {
-		y: 0,
-		opacity: 1,
-		transition: {
-			duration: 0.5,
-			ease: 'easeOut'
-		}
-	}
-}
-
-const socialIconVariants = {
-	hidden: { scale: 0 },
-	visible: {
-		scale: 1,
-		transition: {
-			type: 'spring',
-			stiffness: 260,
-			damping: 20
-		}
-	},
-	hover: {
-		scale: 1.1,
-		rotate: [0, -10, 10, -10, 0],
-		transition: {
-			duration: 0.4
-		}
-	}
-}
 const firstName = data.fullName.split(' ')[0]
 const about = data.metadata.description
 ---
@@ -67,7 +23,7 @@ const about = data.metadata.description
 				<p class='text-base 2xs:text-lg xs:text-xl sm:text-2xl md:text-2xl lg:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-none lg:max-w-lg mx-auto lg:mx-0'>
 					{about}
 				</p>
-				<div class='flex flex-row gap-4 pt-6 lg:pt-4 justify-center lg:justify-start'>
+				<div class='flex flex-row gap-6 pt-6 lg:pt-4 justify-center lg:justify-start'>
 					<Social />
 				</div>
 			</div>

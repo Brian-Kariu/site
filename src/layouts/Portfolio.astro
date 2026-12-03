@@ -10,29 +10,48 @@ import { join } from 'path'
 import { AstroFont } from 'astro-font'
 
 export interface LayoutProps {
-	title: string
+	title?: string
+	description?: string
 }
 
-const { title = 'Brian Kariu | Software Engineer' } = Astro.props as LayoutProps
+const {
+	title = 'Brian Kariu | Software Engineer',
+	description = 'Portfolio of Brian Kariu, a software engineer and data engineer based in Nairobi, Kenya.'
+} = Astro.props as LayoutProps
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href
+const ogImageURL = new URL('/avatar.png', Astro.site).href
 ---
 
 <!doctype html>
-<style>
-	@import '../styles/portfolio.css';
-</style>
 <html lang='en' class='scroll-smooth' data-testid='html'>
 	<head>
-		<SEO
-			title='Portfolio for Brian Kariu'
-			description='porfolio site for brian kariu, an innovative software engineer'
-		/>
 		<meta charset='UTF-8' />
-		<meta name='viewport' content='width=device-width' />
-		<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+		<meta name='viewport' content='width=device-width, initial-scale=1' />
+		<SEO
+			title={title}
+			description={description}
+			canonical={canonicalURL}
+			openGraph={{
+				basic: {
+					title,
+					type: 'website',
+					image: ogImageURL,
+					url: canonicalURL
+				},
+				optional: {
+					description,
+					siteName: 'Brian Kariu'
+				}
+			}}
+			twitter={{
+				card: 'summary',
+				title,
+				description,
+				image: ogImageURL
+			}}
+		/>
 		<meta name='generator' content={Astro.generator} />
 		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
-
-		<title>{title}</title>
 
 		<AstroFont
 			config={[

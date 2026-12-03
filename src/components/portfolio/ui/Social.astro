@@ -2,21 +2,23 @@
 import { Icon } from 'astro-icon/components'
 import data from '@/data/data.json'
 
-const githubLink = data.links.github
-const linkedinLink = data.links.linkedin
+const links = [
+	{ href: data.links.github, label: 'GitHub', icon: 'mdi:github', external: true },
+	{ href: data.links.linkedin, label: 'LinkedIn', icon: 'mdi:linkedin', external: true },
+	{ href: data.links.mail, label: 'Email', icon: 'mdi:email-outline', external: false }
+]
 ---
 
-<a href={githubLink} target='_blank' rel='noopener' aria-label='github'>
-	<Icon
-		class='h-8 dark:text-white hover:text-orange dark:hover:text-orange md:h-12'
-		name='mdi:github'
-		size={100}
-	/>
-</a>
-<a href={linkedinLink} target='_blank' rel='noopener' aria-label='linkedin'>
-	<Icon
-		class='h-8 dark:text-white hover:text-orange dark:hover:text-orange md:h-12'
-		name='mdi:linkedin'
-		size={100}
-	/>
-</a>
+{links.map((link) => (
+	<a
+		href={link.href}
+		aria-label={link.label}
+		{...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+	>
+		<Icon
+			class='h-8 w-8 dark:text-white hover:text-orange dark:hover:text-orange md:h-12 md:w-12'
+			name={link.icon}
+			aria-hidden='true'
+		/>
+	</a>
+))}
