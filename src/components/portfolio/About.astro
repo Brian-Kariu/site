@@ -18,7 +18,7 @@ const experience = data.experience
 					<p class='w-full sm:w-1/4 shrink-0 sm:self-center px-2 sm:px-0 font-mono text-xs 2xs:text-sm sm:text-base sm:text-center text-gray-600 dark:text-gray-300'>
 						{item.year[0]} – {item.year[1]}
 					</p>
-					<div class='w-full sm:w-3/4 border-l-4 border-[#3c3c3c] px-3 py-1 sm:p-4 flex flex-col gap-1.5'>
+					<div class='w-full sm:w-3/4 border-l-4 border-[#3c3c3c] dark:border-gray-400 px-3 py-1 sm:p-4 flex flex-col gap-1.5'>
 						<h3 class='text-sm 2xs:text-base xs:text-lg font-bold'>{item.company}</h3>
 						{item.location && (
 							<p class='text-xs text-gray-600 dark:text-gray-300'>{item.location}</p>
@@ -40,7 +40,7 @@ const experience = data.experience
 						{item.techstacks.length > 0 && (
 							<ul class='mt-1 flex flex-wrap gap-1.5' aria-label='Technologies'>
 								{item.techstacks.map((tech) => (
-									<li class='rounded-base border-2 border-black bg-yellow-200 px-2 py-0.5 text-[10px] 2xs:text-xs text-black dark:bg-yellow-600 dark:text-white'>
+									<li class='rounded-base border-2 border-border bg-yellow-200 px-2 py-0.5 text-[10px] 2xs:text-xs text-black'>
 										{tech}
 									</li>
 								))}

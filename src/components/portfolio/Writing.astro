@@ -17,7 +17,7 @@ const posts = await getPosts(3)
 				<li class='w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]'>
 					<a
 						href={`/blog/post/${post.id}/`}
-						class='group flex h-full flex-col gap-2 rounded-base border-2 border-black bg-white p-5 shadow-[6px_6px_0px_0px_#000] transition-transform hover:-translate-y-1 dark:border-white dark:bg-card dark:text-white'
+						class='group flex h-full flex-col gap-2 rounded-base border-2 border-border bg-white p-5 shadow-[6px_6px_0px_0px_var(--border)] transition-transform hover:-translate-y-1 dark:bg-card dark:text-white'
 					>
 						<div class='flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] 2xs:text-xs text-gray-600 dark:text-gray-300'>
 							<time datetime={post.data.pubDate.toISOString()}>
@@ -27,7 +27,7 @@ const posts = await getPosts(3)
 									day: 'numeric'
 								})}
 							</time>
-							<span class='rounded-base border-2 border-black bg-yellow-200 px-1.5 text-black dark:bg-yellow-600 dark:text-white'>
+							<span class='rounded-base border-2 border-border bg-yellow-200 px-1.5 text-black'>
 								{post.data.category}
 							</span>
 						</div>

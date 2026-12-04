@@ -15,12 +15,12 @@ interface Props {
 const { title, category, description, tags, repo, link, install } = Astro.props
 
 const linkClass =
-	'flex items-center gap-2 px-3 xs:px-4 py-2 text-black text-xs 2xs:text-sm font-bold border-2 border-black shadow-[4px_4px_0px_0px_#000] transition-transform hover:-translate-y-1'
+	'flex items-center gap-2 px-3 xs:px-4 py-2 text-black text-xs 2xs:text-sm font-bold border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] transition-transform hover:-translate-y-1'
 ---
 
-<article class='flex h-full flex-col overflow-hidden rounded-base border-2 2xs:border-4 border-black bg-white shadow-[6px_6px_0px_0px_#000] transition-transform hover:-translate-y-1 dark:border-white dark:bg-card dark:text-white'>
+<article class='flex h-full flex-col overflow-hidden rounded-base border-2 2xs:border-4 border-border bg-white shadow-[6px_6px_0px_0px_var(--border)] transition-transform hover:-translate-y-1 dark:bg-card dark:text-white'>
 	{install && (
-		<div class='border-b-2 2xs:border-b-4 border-black bg-[#1c1917] px-4 py-3 text-[#f5f5f4] dark:border-white'>
+		<div class='border-b-2 2xs:border-b-4 border-border bg-[#1c1917] px-4 py-3 text-[#f5f5f4]'>
 			<div class='mb-2 flex gap-1.5' aria-hidden='true'>
 				<span class='h-2.5 w-2.5 rounded-full bg-red-400'></span>
 				<span class='h-2.5 w-2.5 rounded-full bg-yellow-400'></span>
@@ -32,14 +32,14 @@ const linkClass =
 	<div class='flex flex-1 flex-col gap-3 p-4 2xs:p-5'>
 		<div class='flex flex-wrap items-center justify-between gap-2'>
 			<h3 class='text-lg 2xs:text-xl font-bold capitalize text-orange'>{title}</h3>
-			<code class='rounded-base border-2 border-black px-1.5 text-[10px] 2xs:text-xs dark:border-white'>
+			<code class='rounded-base border-2 border-border px-1.5 text-[10px] 2xs:text-xs'>
 				{category}
 			</code>
 		</div>
 		<p class='text-xs 2xs:text-sm leading-relaxed'>{description}</p>
 		<ul class='flex flex-wrap gap-1.5' aria-label='Technologies'>
 			{tags.map((tag) => (
-				<li class='rounded-base border-2 border-black bg-yellow-200 px-2 py-0.5 text-[10px] 2xs:text-xs text-black dark:bg-yellow-600 dark:text-white'>
+				<li class='rounded-base border-2 border-border bg-yellow-200 px-2 py-0.5 text-[10px] 2xs:text-xs text-black'>
 					{tag}
 				</li>
 			))}

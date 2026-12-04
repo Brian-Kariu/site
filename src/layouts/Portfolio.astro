@@ -27,6 +27,7 @@ const ogImageURL = new URL('/avatar.png', Astro.site).href
 	<head>
 		<meta charset='UTF-8' />
 		<meta name='viewport' content='width=device-width, initial-scale=1' />
+		<meta name='color-scheme' content='light dark' />
 		<SEO
 			title={title}
 			description={description}
@@ -114,8 +115,8 @@ const ogImageURL = new URL('/avatar.png', Astro.site).href
 			}
 		</script>
 	</head>
-	<body class='min-h-screen px-3 2xs:px-4 xs:px-6 sm:px-8 md:px-20 lg:px-28 bg-white py-4 2xs:py-6 sm:py-8 font-body text-text dark:text-secondaryBlack dark:bg-secondaryBlack text-[14px] 2xs:text-[15px] xs:text-[16px] md:text-[18px]'>
-		<ScrollArea className='bg-main p-4 border-2 bg-white dark:border-dark Border shadow-light dark:bg-black  border-border text-mtext shadow-shadow'>
+	<body class='min-h-screen px-3 2xs:px-4 xs:px-6 sm:px-8 md:px-20 lg:px-28 bg-white py-4 2xs:py-6 sm:py-8 font-body text-text dark:text-white dark:bg-secondaryBlack text-[14px] 2xs:text-[15px] xs:text-[16px] md:text-[18px]'>
+		<ScrollArea className='p-4 border-2 border-border bg-white text-black shadow-shadow dark:bg-black dark:text-white'>
 			<NavBar />
 			<slot />
 			<Footer />

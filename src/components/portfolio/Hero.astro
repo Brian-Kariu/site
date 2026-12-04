@@ -37,7 +37,7 @@ const current = data.experience[0]
 					href='#contact'
 					class={cn(
 						buttonVariants({ variant: 'neutral', size: 'lg' }),
-						'bg-white px-6 text-base text-black dark:bg-card dark:text-white dark:border-white'
+						'bg-white px-6 text-base text-black dark:bg-card dark:text-white'
 					)}
 				>
 					Get in touch
@@ -47,7 +47,7 @@ const current = data.experience[0]
 					download
 					class={cn(
 						buttonVariants({ variant: 'neutral', size: 'lg' }),
-						'bg-white px-6 text-base text-black dark:bg-card dark:text-white dark:border-white'
+						'bg-white px-6 text-base text-black dark:bg-card dark:text-white'
 					)}
 				>
 					<Download aria-hidden='true' />
@@ -61,7 +61,7 @@ const current = data.experience[0]
 
 		<aside
 			aria-label='Profile'
-			class='mx-auto w-full max-w-sm rounded-base border-2 2xs:border-4 border-black bg-white p-5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] 2xs:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:border-white dark:bg-card dark:text-white'
+			class='mx-auto w-full max-w-sm rounded-base border-2 2xs:border-4 border-border bg-white p-5 shadow-[6px_6px_0px_0px_var(--border)] 2xs:shadow-[8px_8px_0px_0px_var(--border)] dark:bg-card dark:text-white'
 		>
 			<div class='flex items-center gap-4'>
 				<img
@@ -69,7 +69,7 @@ const current = data.experience[0]
 					alt={`Illustrated avatar of ${data.fullName}`}
 					width='72'
 					height='72'
-					class='h-16 w-16 2xs:h-[72px] 2xs:w-[72px] shrink-0 rounded-base border-2 border-black bg-white object-cover object-top'
+					class='h-16 w-16 2xs:h-[72px] 2xs:w-[72px] shrink-0 rounded-base border-2 border-border bg-white object-cover object-top'
 				/>
 				<div class='min-w-0'>
 					<p class='text-lg font-bold'>{data.fullName}</p>
@@ -77,7 +77,7 @@ const current = data.experience[0]
 					<p class='text-xs 2xs:text-sm text-gray-600 dark:text-gray-300'>📍 {data.location}</p>
 				</div>
 			</div>
-			<dl class='mt-5 space-y-3 border-t-2 border-black pt-4 text-sm dark:border-white'>
+			<dl class='mt-5 space-y-3 border-t-2 border-border pt-4 text-sm'>
 				<div>
 					<dt class='font-mono text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400'>
 						Currently
@@ -93,7 +93,7 @@ const current = data.experience[0]
 					<dd>
 						<ul class='flex flex-wrap gap-1.5'>
 							{data.skills.map((skill) => (
-								<li class='rounded-base border-2 border-black bg-yellow-200 px-2 py-0.5 text-xs text-black dark:bg-yellow-600 dark:text-white'>
+								<li class='rounded-base border-2 border-border bg-yellow-200 px-2 py-0.5 text-xs text-black'>
 									{skill}
 								</li>
 							))}
