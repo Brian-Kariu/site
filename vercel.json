@@ -2,6 +2,13 @@
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"redirects": [
 		{ "source": "/portfolio", "destination": "/", "permanent": true },
-		{ "source": "/portfolio/", "destination": "/", "permanent": true }
+		{ "source": "/portfolio/", "destination": "/", "permanent": true },
+		{ "source": "/rss.xml", "destination": "/blog/index.xml", "permanent": true }
+	],
+	"rewrites": [
+		{
+			"source": "/blog/:path*",
+			"destination": "https://blog-gray-theta-47.vercel.app/:path*"
+		}
 	]
 }

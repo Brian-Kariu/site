@@ -1,52 +1,133 @@
 ---
-import { getPosts } from '@/utils'
 import SectionHeading from '@/components/portfolio/ui/SectionHeading'
 
-const posts = await getPosts(3)
+// Posts come from the Quartz blog (separate private repo), which is served at /blog/
+// through a rewrite in vercel.json. Its RSS feed is read in the browser, so new posts
+// show up without rebuilding this site. Without JavaScript, or if the feed cannot be
+// loaded, the fallback card linking to the blog stays visible.
+const feedUrl = '/blog/index.xml'
+const blogUrl = '/blog/'
+const maxPosts = 3
+
+const cardClass =
+	'group flex h-full flex-col gap-2 rounded-base border-2 border-border bg-white p-5 shadow-[6px_6px_0px_0px_var(--border)] transition-transform hover:-translate-y-1 dark:bg-card dark:text-white'
+const itemClass = 'w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]'
 ---
 
-{posts.length > 0 && (
-	<section
-		data-testid='writing'
-		id='writing'
-		class='relative z-10 scroll-mt-6 py-12 sm:py-16 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12'
+<section
+	data-testid='writing'
+	id='writing'
+	class='relative z-10 scroll-mt-6 py-12 sm:py-16 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12'
+>
+	<SectionHeading title='Writing ✍️' subtitle='Notes on books, tools and things I am learning.' />
+	<ul
+		class='mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-6'
+		data-writing-list
+		data-feed={feedUrl}
+		data-max={maxPosts}
 	>
-		<SectionHeading title='Writing ✍️' subtitle='Notes on books, tools and things I am learning.' />
-		<ul class='mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-6'>
-			{posts.map((post) => (
-				<li class='w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]'>
-					<a
-						href={`/blog/post/${post.id}/`}
-						class='group flex h-full flex-col gap-2 rounded-base border-2 border-border bg-white p-5 shadow-[6px_6px_0px_0px_var(--border)] transition-transform hover:-translate-y-1 dark:bg-card dark:text-white'
-					>
-						<div class='flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] 2xs:text-xs text-gray-600 dark:text-gray-300'>
-							<time datetime={post.data.pubDate.toISOString()}>
-								{post.data.pubDate.toLocaleDateString('en-GB', {
-									year: 'numeric',
-									month: 'short',
-									day: 'numeric'
-								})}
-							</time>
-							<span class='rounded-base border-2 border-border bg-yellow-200 px-1.5 text-black'>
-								{post.data.category}
-							</span>
-						</div>
-						<h3 class='text-base 2xs:text-lg font-bold group-hover:text-orange'>
-							{post.data.title}
-						</h3>
-						<p class='text-xs 2xs:text-sm leading-relaxed text-gray-700 dark:text-gray-300'>
-							{post.data.description}
-						</p>
-						<span class='mt-auto pt-2 text-xs 2xs:text-sm font-bold text-orange'>Read post →</span>
-					</a>
-				</li>
-			))}
-		</ul>
-		<a
-			href='/blog'
-			class='mx-auto mt-10 flex w-fit items-center text-sm sm:text-base text-black hover:text-orange dark:text-white dark:hover:text-orange transition-colors duration-300'
-		>
-			All posts →
-		</a>
-	</section>
-)}
+		<li class={itemClass} data-writing-fallback>
+			<a href={blogUrl} class={cardClass}>
+				<h3 class='text-base 2xs:text-lg font-bold group-hover:text-orange'>Read the blog</h3>
+				<p class='text-xs 2xs:text-sm leading-relaxed text-gray-700 dark:text-gray-300'>
+					Write-ups on systems programming, data engineering and the books I'm reading.
+				</p>
+				<span class='mt-auto pt-2 text-xs 2xs:text-sm font-bold text-orange'>Go to the blog →</span>
+			</a>
+		</li>
+	</ul>
+	<template data-writing-template>
+		<li class={itemClass}>
+			<a class={cardClass} data-link>
+				<time
+					class='font-mono text-[10px] 2xs:text-xs text-gray-600 dark:text-gray-300'
+					data-date
+				></time>
+				<h3 class='text-base 2xs:text-lg font-bold group-hover:text-orange' data-title></h3>
+				<p
+					class='text-xs 2xs:text-sm leading-relaxed text-gray-700 dark:text-gray-300'
+					data-summary
+				></p>
+				<span class='mt-auto pt-2 text-xs 2xs:text-sm font-bold text-orange'>Read post →</span>
+			</a>
+		</li>
+	</template>
+	<a
+		href={blogUrl}
+		class='mx-auto mt-10 flex w-fit items-center text-sm sm:text-base text-black hover:text-orange dark:text-white dark:hover:text-orange transition-colors duration-300'
+	>
+		All posts →
+	</a>
+</section>
+
+<script>
+	const list = document.querySelector<HTMLUListElement>('[data-writing-list]')
+	const template = document.querySelector<HTMLTemplateElement>('[data-writing-template]')
+
+	const toText = (html: string) =>
+		new DOMParser()
+			.parseFromString(html, 'text/html')
+			.body.textContent?.replace(/\s+/g, ' ')
+			.trim() ?? ''
+
+	const truncate = (text: string, max = 160) =>
+		text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, '')}…` : text
+
+	async function loadPosts() {
+		if (!list || !template) return
+		const feed = list.dataset.feed ?? '/blog/index.xml'
+		const max = Number(list.dataset.max ?? 3)
+
+		const response = await fetch(feed, {
+			headers: { Accept: 'application/rss+xml, application/xml' }
+		})
+		if (!response.ok) return
+		const xml = new DOMParser().parseFromString(await response.text(), 'application/xml')
+		if (xml.querySelector('parsererror')) return
+
+		const posts = Array.from(xml.querySelectorAll('item'))
+			.map((item) => ({
+				title: item.querySelector('title')?.textContent?.trim() ?? '',
+				link: item.querySelector('link')?.textContent?.trim() ?? '',
+				date: new Date(item.querySelector('pubDate')?.textContent ?? ''),
+				summary: truncate(toText(item.querySelector('description')?.textContent ?? ''))
+			}))
+			// Only real posts under /blog/, not the blog's home page.
+			.filter((post) => {
+				if (!post.title || !post.link) return false
+				const path = new URL(post.link, window.location.origin).pathname.replace(/\/(index)?$/, '')
+				return path.startsWith('/blog/') && path !== '/blog'
+			})
+			.sort((a, b) => (b.date.valueOf() || 0) - (a.date.valueOf() || 0))
+			.slice(0, max)
+
+		if (posts.length === 0) return
+
+		const items = posts.map((post) => {
+			const node = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement
+			const link = node.querySelector<HTMLAnchorElement>('[data-link]')!
+			const url = new URL(post.link, window.location.origin)
+			link.href = url.origin === window.location.origin ? url.pathname : url.href
+			node.querySelector('[data-title]')!.textContent = post.title
+			node.querySelector('[data-summary]')!.textContent = post.summary
+			const time = node.querySelector<HTMLTimeElement>('[data-date]')!
+			if (Number.isNaN(post.date.valueOf())) {
+				time.remove()
+			} else {
+				time.dateTime = post.date.toISOString()
+				time.textContent = post.date.toLocaleDateString('en-GB', {
+					year: 'numeric',
+					month: 'short',
+					day: 'numeric'
+				})
+			}
+			return node
+		})
+
+		list.replaceChildren(...items)
+	}
+
+	loadPosts().catch(() => {
+		// Keep the fallback card if the feed is unavailable.
+	})
+</script>

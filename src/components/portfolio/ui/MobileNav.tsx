@@ -75,7 +75,7 @@ const MobileNav: React.FC<MobileNavProps> = ({ menuitems }) => {
 							className='bg-white dark:bg-card dark:text-white'
 							onClick={() => {
 								setIsOpen(false)
-								window.location.href = '/blog'
+								window.location.href = '/blog/'
 							}}
 						>
 							<span className='flex items-center gap-2'>
