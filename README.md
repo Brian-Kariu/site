@@ -1,12 +1,11 @@
 # Brian Kariu's Personal Site
 
-A modern blog and portfolio website built with Astro, featuring a clean design, dark mode support, and content management through TinaCMS.
+Personal portfolio website built with Astro, served at https://www.brian-kariu.me/. The blog at `/blog/` lives in a separate private Quartz repository and is served on this domain through a Vercel rewrite (see [Blog](#blog)).
 
 ## Features
 
-- **Dual Interface**: Blog section for articles and a portfolio showcase for projects
-- **Content Management**: TinaCMS integration for easy content editing
-- **Search Functionality**: Full-text search powered by Pagefind
+- **Portfolio**: Experience, featured projects, latest writing and contact, at `/`
+- **Blog**: published from a separate Quartz repository and served at `/blog/`
 - **Dark Mode**: Theme switching with system preference detection
 - **Performance**: Optimized with Vercel Analytics and Speed Insights
 - **Responsive Design**: TailwindCSS-based styling with mobile-first approach
@@ -18,8 +17,6 @@ A modern blog and portfolio website built with Astro, featuring a clean design, 
 - **Framework**: [Astro](https://astro.build) with React integration
 - **Styling**: TailwindCSS with custom theme
 - **Content**: MDX with content collections
-- **CMS**: TinaCMS
-- **Search**: Pagefind
 - **UI Components**: Radix UI, Framer Motion
 - **Deployment**: Vercel
 
@@ -47,16 +44,10 @@ pnpm install
 
 ### Development
 
-Start the development server with TinaCMS:
+Start the development server:
 
 ```bash
 pnpm dev
-```
-
-Or start without TinaCMS:
-
-```bash
-pnpm start
 ```
 
 The site will be available at `http://localhost:4321`
@@ -94,23 +85,18 @@ pnpm preview
 └── astro.config.mjs     # Astro configuration
 ```
 
+## Blog
+
+The blog is a [Quartz](https://quartz.jzhao.xyz/) site in a separate private repository (`Brian-Kariu/blog`), written in Obsidian. Only notes with `publish: true` in their frontmatter are published. Every push to that repository's `main` branch deploys it to its own Vercel project, and `vercel.json` in this repository forwards `/blog/*` to that deployment, so the blog appears at https://www.brian-kariu.me/blog/ without any build step here.
+
+- The portfolio's Writing section reads the blog's RSS feed (`/blog/index.xml`) in the browser, so new posts appear without redeploying this site.
+- Link to the blog as `/blog/` with the trailing slash. Quartz uses relative links, which only resolve correctly from `/blog/`.
+
+### Old Astro blog (disabled)
+
+The previous Astro blog has been turned off but not deleted. Its pages are in `src/pages/_blog/` and `src/pages/_rss.xml.ts`; Astro ignores files and folders that start with `_`. The posts, components and layouts are still in `src/content/blog/`, `src/components/blog/` and `src/layouts/`. To turn it back on, rename those two paths back (`_blog` → `blog`, `_rss.xml.ts` → `rss.xml.ts`) and remove the `/blog/:path*` rewrite from `vercel.json`. The TinaCMS editor and the Pagefind search index are available as `pnpm dev:tina` and `pnpm search:index`.
+
 ## Content Management
-
-### Blog Posts
-
-Create new blog posts in `src/content/blog/` as `.md` or `.mdx` files with the following frontmatter:
-
-```yaml
----
-title: 'Post Title'
-description: 'Post description'
-pubDate: '2024-01-01'
-heroImage: ./path/to/image.jpg
-category: 'Category Name'
-tags: ['tag1', 'tag2']
-draft: false
----
-```
 
 ### Projects
 
