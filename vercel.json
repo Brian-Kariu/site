@@ -29,8 +29,12 @@
 	],
 	"rewrites": [
 		{
-			"source": "/blog/:path*",
-			"destination": "https://blog-gray-theta-47.vercel.app/:path*"
+			"source": "/blog",
+			"destination": "https://blog-gray-theta-47.vercel.app/"
+		},
+		{
+			"source": "/blog/:path(.*)",
+			"destination": "https://blog-gray-theta-47.vercel.app/:path"
 		}
 	]
 }
