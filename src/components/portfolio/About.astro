@@ -1,5 +1,6 @@
 ---
 import data from '@/data/data.json'
+import SectionHeading from '@/components/portfolio/ui/SectionHeading'
 
 const experience = data.experience
 ---
@@ -7,34 +8,32 @@ const experience = data.experience
 <section
 	data-testid='experience'
 	id='experience'
-	class='relative z-10 scroll-mt-6 py-8 2xs:py-10 sm:py-14 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center justify-center'
+	class='relative z-10 scroll-mt-6 py-12 sm:py-16 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12'
 >
-	<div class='flex flex-col w-full max-w-6xl justify-center items-center'>
-		<div
-			class='w-full max-w-4xl bg-white border-2 2xs:border-4 border-black dark:bg-card dark:border-primary
-                            shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] 2xs:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]
-                            transform hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]
-                            transition-all duration-300 p-3 2xs:p-4 sm:p-6 md:p-8 mb-6 2xs:mb-8 sm:mb-10 md:mb-12'
-		>
-			<h2 class='text-xl 2xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-black text-center dark:text-white'>
-				Experience 💼
-			</h2>
-		</div>
-		<ol class='w-full lg:w-4/5 flex flex-col gap-3 2xs:gap-4'>
-			{experience.map((item) => (
-				<li class='rounded-base border-2 border-border bg-white shadow-shadow dark:bg-background dark:text-white'>
-					<div class='flex flex-col 2xs:flex-row items-center gap-2 2xs:gap-3 xs:gap-5 p-3 xs:p-4'>
-						<p class='w-full 2xs:w-1/4 shrink-0 text-xs 2xs:text-sm xs:text-base sm:text-lg text-center'>
-							{item.year[0]} – {item.year[1]}
-						</p>
-						<div class='w-full 2xs:w-3/4 border-t-4 2xs:border-t-0 2xs:border-l-4 border-[#3c3c3c] p-2 2xs:p-3 xs:p-4 flex flex-col gap-1'>
-							<h3 class='text-sm 2xs:text-base xs:text-lg'>{item.company}</h3>
-							<code class='text-orange text-xs 2xs:text-sm xs:text-base'>{item.role}</code>
-							<p class='text-xs 2xs:text-sm'>{item.experience}</p>
-						</div>
+	<SectionHeading title='Experience 💼' />
+	<ol class='mx-auto flex w-full max-w-4xl flex-col gap-4'>
+		{experience.map((item) => (
+			<li class='rounded-base border-2 border-border bg-white shadow-shadow dark:bg-background dark:text-white'>
+				<div class='flex flex-col sm:flex-row gap-2 sm:gap-5 p-3 xs:p-4'>
+					<p class='w-full sm:w-1/4 shrink-0 sm:self-center px-2 sm:px-0 font-mono text-xs 2xs:text-sm sm:text-base sm:text-center text-gray-600 dark:text-gray-300'>
+						{item.year[0]} – {item.year[1]}
+					</p>
+					<div class='w-full sm:w-3/4 border-l-4 border-[#3c3c3c] px-3 py-1 sm:p-4 flex flex-col gap-1.5'>
+						<h3 class='text-sm 2xs:text-base xs:text-lg font-bold'>{item.company}</h3>
+						<p class='font-mono text-orange text-xs 2xs:text-sm capitalize'>{item.role}</p>
+						<p class='text-xs 2xs:text-sm leading-relaxed'>{item.experience}</p>
+						{item.techstacks.length > 0 && (
+							<ul class='mt-1 flex flex-wrap gap-1.5' aria-label='Technologies'>
+								{item.techstacks.map((tech) => (
+									<li class='rounded-base border-2 border-black bg-yellow-200 px-2 py-0.5 text-[10px] 2xs:text-xs text-black dark:bg-yellow-600 dark:text-white'>
+										{tech}
+									</li>
+								))}
+							</ul>
+						)}
 					</div>
-				</li>
-			))}
-		</ol>
-	</div>
+				</div>
+			</li>
+		))}
+	</ol>
 </section>

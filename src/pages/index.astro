@@ -1,3 +1,21 @@
 ---
-return Astro.redirect('/portfolio')
+import Portfolio from '@/layouts/Portfolio'
+
+import Hero from '@/components/portfolio/Hero'
+import Mesh from '@/components/portfolio/Mesh'
+import About from '@/components/portfolio/About'
+import Projects from '@/components/portfolio/Projects'
+import Writing from '@/components/portfolio/Writing'
+import Contact from '@/components/portfolio/Contact'
 ---
+
+<Portfolio>
+	<main class='relative mx-auto w-full items-center justify-center bg-white dark:bg-background'>
+		<Mesh />
+		<Hero />
+		<About />
+		<Projects />
+		<Writing />
+		<Contact />
+	</main>
+</Portfolio>

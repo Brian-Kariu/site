@@ -32,18 +32,16 @@
 		"blog": "https://www.brian-kariu.me/blog"
 	},
 	"skills": [
-		"html",
-		"css",
-		"sass",
-		"bootstrap",
-		"tailwind",
-		"javascript",
-		"typescript",
-		"react",
-		"next",
-		"node",
-		"git",
-		"astro"
+		"Python",
+		"Go",
+		"TypeScript",
+		"Django",
+		"Apache Airflow",
+		"LangChain",
+		"Kubernetes",
+		"React",
+		"Angular",
+		"Astro"
 	],
 	"experience": [
 		{
@@ -78,21 +76,14 @@
 	"projects": [
 		{
 			"inProgress": false,
-			"title": "site",
-			"category": "website",
-			"description": "Personal website written with love.",
-			"repo": "https://github.com/Brian-Kariu/site",
-			"link": "https://www.brian-kariu.me/portfolio",
-			"tags": ["astro.js", "react", "typescript", "tailwind"]
-		},
-		{
-			"inProgress": false,
 			"title": "django chain",
 			"category": "library",
 			"description": "A Django library for seamless LangChain integration, making it easy to add LLM capabilities to your Django applications.",
 			"repo": "https://github.com/Brian-Kariu/django-chain",
 			"link": "https://django-chain.onrender.com/introduction/design/",
-			"tags": ["django", "python", "ai", "langchain"]
+			"tags": ["django", "python", "ai", "langchain"],
+			"featured": true,
+			"install": "pip install django-chain"
 		},
 		{
 			"inProgress": false,
@@ -101,16 +92,9 @@
 			"description": "Ryuk is a fast environment management tool for your projects. Manage your application configuration and secrets and sync them to your cloud repositories all in one cli.",
 			"repo": "https://github.com/Brian-Kariu/ryuk",
 			"link": "https://pkg.go.dev/github.com/Brian-Kariu/ryuk",
-			"tags": ["go", "cli", "cobra"]
-		},
-		{
-			"inProgress": false,
-			"title": "go interpreter",
-			"category": "interpreter",
-			"description": "Simple interpreter written in golang.",
-			"repo": "https://github.com/Brian-Kariu/go-interpreter",
-			"link": "https://pkg.go.dev/github.com/Brian-Kariu/go-interpreter",
-			"tags": ["go", "interpreter"]
+			"tags": ["go", "cli", "cobra"],
+			"featured": true,
+			"install": "go install github.com/Brian-Kariu/ryuk@latest"
 		},
 		{
 			"inProgress": false,
@@ -119,7 +103,29 @@
 			"description": "Cookiecutter Airflow is the fastest way to get started with data orchestration with modern python tooling.",
 			"repo": "https://github.com/Brian-Kariu/cookiecutter-airflow",
 			"link": "",
-			"tags": ["apache airflow", "python", "cookiecutter"]
+			"tags": ["apache airflow", "python", "cookiecutter"],
+			"featured": true,
+			"install": "cookiecutter https://github.com/Brian-Kariu/cookiecutter-airflow"
+		},
+		{
+			"inProgress": false,
+			"title": "site",
+			"category": "website",
+			"description": "Personal website written with love.",
+			"repo": "https://github.com/Brian-Kariu/site",
+			"link": "https://www.brian-kariu.me/",
+			"tags": ["astro.js", "react", "typescript", "tailwind"],
+			"featured": false
+		},
+		{
+			"inProgress": false,
+			"title": "go interpreter",
+			"category": "interpreter",
+			"description": "Simple interpreter written in golang.",
+			"repo": "https://github.com/Brian-Kariu/go-interpreter",
+			"link": "https://pkg.go.dev/github.com/Brian-Kariu/go-interpreter",
+			"tags": ["go", "interpreter"],
+			"featured": false
 		},
 		{
 			"inProgress": false,
@@ -128,7 +134,8 @@
 			"description": "This project aims to scrape the latest data from all kenya news outlets using puppeteer and node.js.",
 			"repo": "https://github.com/Brian-Kariu/Kenyan-Headline-Vault",
 			"link": "",
-			"tags": ["javascript", "node.js", "puppeteer"]
+			"tags": ["javascript", "node.js", "puppeteer"],
+			"featured": false
 		}
 	]
 }

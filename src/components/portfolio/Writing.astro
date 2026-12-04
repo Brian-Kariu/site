@@ -1,0 +1,52 @@
+---
+import { getPosts } from '@/utils'
+import SectionHeading from '@/components/portfolio/ui/SectionHeading'
+
+const posts = await getPosts(3)
+---
+
+{posts.length > 0 && (
+	<section
+		data-testid='writing'
+		id='writing'
+		class='relative z-10 scroll-mt-6 py-12 sm:py-16 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12'
+	>
+		<SectionHeading title='Writing ✍️' subtitle='Notes on books, tools and things I am learning.' />
+		<ul class='mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-6'>
+			{posts.map((post) => (
+				<li class='w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]'>
+					<a
+						href={`/blog/post/${post.id}/`}
+						class='group flex h-full flex-col gap-2 rounded-base border-2 border-black bg-white p-5 shadow-[6px_6px_0px_0px_#000] transition-transform hover:-translate-y-1 dark:border-white dark:bg-card dark:text-white'
+					>
+						<div class='flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] 2xs:text-xs text-gray-600 dark:text-gray-300'>
+							<time datetime={post.data.pubDate.toISOString()}>
+								{post.data.pubDate.toLocaleDateString('en-GB', {
+									year: 'numeric',
+									month: 'short',
+									day: 'numeric'
+								})}
+							</time>
+							<span class='rounded-base border-2 border-black bg-yellow-200 px-1.5 text-black dark:bg-yellow-600 dark:text-white'>
+								{post.data.category}
+							</span>
+						</div>
+						<h3 class='text-base 2xs:text-lg font-bold group-hover:text-orange'>
+							{post.data.title}
+						</h3>
+						<p class='text-xs 2xs:text-sm leading-relaxed text-gray-700 dark:text-gray-300'>
+							{post.data.description}
+						</p>
+						<span class='mt-auto pt-2 text-xs 2xs:text-sm font-bold text-orange'>Read post →</span>
+					</a>
+				</li>
+			))}
+		</ul>
+		<a
+			href='/blog'
+			class='mx-auto mt-10 flex w-fit items-center text-sm sm:text-base text-black hover:text-orange dark:text-white dark:hover:text-orange transition-colors duration-300'
+		>
+			All posts →
+		</a>
+	</section>
+)}

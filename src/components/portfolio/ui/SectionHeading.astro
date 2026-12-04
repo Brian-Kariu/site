@@ -1,0 +1,17 @@
+---
+interface Props {
+	title: string
+	subtitle?: string
+}
+
+const { title, subtitle } = Astro.props
+---
+
+<div class='mb-8 sm:mb-10 flex flex-col items-center gap-3 text-center'>
+	<h2 class='inline-block border-2 2xs:border-4 border-black dark:border-primary bg-white dark:bg-card px-5 py-2 sm:px-8 sm:py-3 text-xl 2xs:text-2xl sm:text-3xl md:text-4xl font-black text-black dark:text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] 2xs:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]'>
+		{title}
+	</h2>
+	{subtitle && (
+		<p class='max-w-xl text-sm sm:text-base text-gray-600 dark:text-gray-300'>{subtitle}</p>
+	)}
+</div>

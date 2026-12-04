@@ -22,7 +22,9 @@ const linkClass =
 <article class='w-full h-full'>
 	<Card className='w-full h-full flex flex-col bg-card-foreground dark:bg-card transform transition-transform hover:scale-105'>
 		<CardHeader>
-			<h3 class='text-base 2xs:text-lg xs:text-xl text-orange dark:text-destructive'>{title}</h3>
+			<h3 class='text-base 2xs:text-lg xs:text-xl font-bold capitalize text-orange dark:text-destructive'>
+				{title}
+			</h3>
 			<code class='text-xs dark:text-white'>{category}</code>
 		</CardHeader>
 		<CardContent className='flex-1'>
