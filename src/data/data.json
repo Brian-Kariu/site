@@ -28,8 +28,8 @@
 	"links": {
 		"linkedin": "http://www.linkedin.com/in/brian-kariu-43b328229",
 		"github": "https://github.com/Brian-Kariu",
-		"mail": "mailto:waiganjo.brian@gmail.com.com",
-		"blog": "https://brian-kariu.me"
+		"mail": "mailto:waiganjo.brian@gmail.com",
+		"blog": "https://www.brian-kariu.me/blog"
 	},
 	"skills": [
 		"html",
@@ -118,7 +118,7 @@
 			"category": "boilerplate",
 			"description": "Cookiecutter Airflow is the fastest way to get started with data orchestration with modern python tooling.",
 			"repo": "https://github.com/Brian-Kariu/cookiecutter-airflow",
-			"link": "https://github.com/Brian-Kariu/cookiecutter-airflow",
+			"link": "",
 			"tags": ["apache airflow", "python", "cookiecutter"]
 		},
 		{
@@ -127,7 +127,7 @@
 			"category": "scraping",
 			"description": "This project aims to scrape the latest data from all kenya news outlets using puppeteer and node.js.",
 			"repo": "https://github.com/Brian-Kariu/Kenyan-Headline-Vault",
-			"link": "https://github.com/Brian-Kariu/Kenyan-Headline-Vault",
+			"link": "",
 			"tags": ["javascript", "node.js", "puppeteer"]
 		}
 	]

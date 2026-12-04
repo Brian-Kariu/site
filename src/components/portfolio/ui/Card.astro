@@ -1,91 +1,67 @@
 ---
-import { FaArrowRight } from 'react-icons/fa6'
-import Tags from '@/components/portfolio/ui/Tags'
-import { Button } from '@/components/ui.astro/button.tsx'
 import { ExternalLink } from 'lucide-react'
 import { Github } from '@/components/icons/LucideGithub'
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle
-} from '@/components/ui.astro/card.tsx'
-import { Input } from '@/components/ui.astro/input.tsx'
-import { Label } from '@/components/ui.astro/label.tsx'
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui.astro/card.tsx'
 import { Badge } from '@/components/ui.astro/badge.tsx'
 
 interface Props {
 	category: string
 	repo: string
-	title?: string
+	title: string
 	link?: string
 	description: string
 	tags: string[]
-	children?: HTMLElement | HTMLElement[]
 }
 
-const {
-	category = 'Project Category',
-	description = 'Project Description',
-	title = 'Project title',
-	repo = 'Link to repo',
-	link = 'Link to project site',
-	tags = ['Tags']
-} = Astro.props
+const { category, description, title, repo, link, tags } = Astro.props
 
-const isVisible = link ? true : false
+const linkClass =
+	'flex items-center gap-1.5 2xs:gap-2 px-2.5 2xs:px-3 xs:px-4 py-1.5 2xs:py-2 text-black text-xs 2xs:text-sm font-bold border-2 border-black shadow-[4px_4px_0px_0px_#000] transform transition-transform hover:-translate-y-1 hover:shadow-lg'
 ---
 
-<section class='w-full h-full'>
-	<Card className='w-full h-full bg-card-foreground dark:bg-card transform transition-transform hover:scale-105'>
+<article class='w-full h-full'>
+	<Card className='w-full h-full flex flex-col bg-card-foreground dark:bg-card transform transition-transform hover:scale-105'>
 		<CardHeader>
-			<h1 class='text-base 2xs:text-lg xs:text-xl text-orange dark:text-destructive'>{title}</h1>
+			<h3 class='text-base 2xs:text-lg xs:text-xl text-orange dark:text-destructive'>{title}</h3>
 			<code class='text-xs dark:text-white'>{category}</code>
 		</CardHeader>
-		<CardContent>
+		<CardContent className='flex-1'>
 			<p class='mb-3 2xs:mb-4 text-xs 2xs:text-sm dark:text-white'>{description}</p>
-			<div class='flex flex-wrap gap-1.5 2xs:gap-2 mb-3 2xs:mb-4'>
-				{tags.map((tech, index) => (
-					<Badge
-						key={index}
-						className='flex justify-center bg-yellow-200 dark:bg-yellow-600 text-black dark:text-white text-[10px] 2xs:text-xs text-center px-1.5 2xs:px-2'
-					>
-						{tech}
-					</Badge>
+			<ul class='flex flex-wrap gap-1.5 2xs:gap-2 mb-3 2xs:mb-4' aria-label='Technologies'>
+				{tags.map((tech) => (
+					<li>
+						<Badge className='flex justify-center bg-yellow-200 dark:bg-yellow-600 text-black dark:text-white text-[10px] 2xs:text-xs text-center px-1.5 2xs:px-2'>
+							{tech}
+						</Badge>
+					</li>
 				))}
-			</div>
+			</ul>
 		</CardContent>
-		<CardFooter className='flex-col gap-2'>
+		<CardFooter>
 			<div class='flex flex-wrap gap-2 2xs:gap-3 xs:gap-4'>
 				<a
 					href={repo}
 					target='_blank'
 					rel='noopener noreferrer'
-					class='flex items-center gap-1.5 2xs:gap-2 px-2.5 2xs:px-3 xs:px-4 py-1.5 2xs:py-2 bg-blue-400 dark:text-white text-xs 2xs:text-sm font-bold transform transition-transform hover:-translate-y-1 hover:shadow-lg'
-					style={{
-						border: '2px solid black',
-						boxShadow: '4px 4px 0px 0px #000000'
-					}}
+					aria-label={`${title} source code on GitHub`}
+					class={`${linkClass} bg-blue-400`}
 				>
-					<Github size={16} className='2xs:w-5 2xs:h-5' />
+					<Github size={16} className='2xs:w-5 2xs:h-5' aria-hidden='true' />
 					Code
 				</a>
-				<a
-					href={link}
-					target='_blank'
-					rel='noopener noreferrer'
-					class=`${isVisible ? 'block' : 'hidden'} flex items-center gap-1.5 2xs:gap-2 px-2.5 2xs:px-3 xs:px-4 py-1.5 2xs:py-2  text-black  text-xs 2xs:text-sm font-bold transform transition-transform hover:-translate-y-1 hover:shadow-lg bg-green-400 dark:text-white`
-					style={{
-						border: '2px solid black',
-						boxShadow: '4px 4px 0px 0px #000000'
-					}}
-				>
-					<ExternalLink size={16} className='2xs:w-5 2xs:h-5' />
-					Site
-				</a>
+				{link && (
+					<a
+						href={link}
+						target='_blank'
+						rel='noopener noreferrer'
+						aria-label={`${title} live site`}
+						class={`${linkClass} bg-green-400`}
+					>
+						<ExternalLink size={16} className='2xs:w-5 2xs:h-5' aria-hidden='true' />
+						Site
+					</a>
+				)}
 			</div>
 		</CardFooter>
 	</Card>
-</section>
+</article>
