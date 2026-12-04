@@ -1,6 +1,7 @@
 ---
 import { buttonVariants } from '@/components/ui.astro/button.tsx'
 import { cn } from '@/lib/utils'
+import { Download } from 'lucide-react'
 import data from '@/data/data.json'
 
 import Social from '@/components/portfolio/ui/Social'
@@ -40,6 +41,17 @@ const current = data.experience[0]
 					)}
 				>
 					Get in touch
+				</a>
+				<a
+					href={data.links.cv}
+					download
+					class={cn(
+						buttonVariants({ variant: 'neutral', size: 'lg' }),
+						'bg-white px-6 text-base text-black dark:bg-card dark:text-white dark:border-white'
+					)}
+				>
+					<Download aria-hidden='true' />
+					Download CV
 				</a>
 			</div>
 			<div class='flex flex-row justify-center gap-6 pt-1 lg:justify-start'>

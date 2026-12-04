@@ -20,8 +20,23 @@ const experience = data.experience
 					</p>
 					<div class='w-full sm:w-3/4 border-l-4 border-[#3c3c3c] px-3 py-1 sm:p-4 flex flex-col gap-1.5'>
 						<h3 class='text-sm 2xs:text-base xs:text-lg font-bold'>{item.company}</h3>
+						{item.location && (
+							<p class='text-xs text-gray-600 dark:text-gray-300'>{item.location}</p>
+						)}
 						<p class='font-mono text-orange text-xs 2xs:text-sm capitalize'>{item.role}</p>
-						<p class='text-xs 2xs:text-sm leading-relaxed'>{item.experience}</p>
+						{item.projects.map((project) => (
+							<div class='mt-2'>
+								<p class='text-xs 2xs:text-sm'>
+									<span class='font-bold'>{project.name}</span>
+									<span class='text-gray-600 dark:text-gray-300'> – {project.description}</span>
+								</p>
+								<ul class='mt-1 list-disc space-y-1 pl-5 text-xs 2xs:text-sm leading-relaxed marker:text-orange'>
+									{project.bullets.map((bullet) => (
+										<li>{bullet}</li>
+									))}
+								</ul>
+							</div>
+						))}
 						{item.techstacks.length > 0 && (
 							<ul class='mt-1 flex flex-wrap gap-1.5' aria-label='Technologies'>
 								{item.techstacks.map((tech) => (

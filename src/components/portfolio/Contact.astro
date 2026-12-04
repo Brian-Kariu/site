@@ -3,6 +3,7 @@ import Social from '@/components/portfolio/ui/Social'
 import SectionHeading from '@/components/portfolio/ui/SectionHeading'
 import { buttonVariants } from '@/components/ui.astro/button.tsx'
 import data from '@/data/data.json'
+import { Download } from 'lucide-react'
 ---
 
 <section
@@ -22,6 +23,14 @@ import data from '@/data/data.json'
 		class={buttonVariants({ size: 'lg', className: 'mt-6 px-6 text-base text-black' })}
 	>
 		Email me
+	</a>
+	<a
+		href={data.links.cv}
+		download
+		class='mt-4 inline-flex items-center gap-2 text-sm sm:text-base font-bold underline underline-offset-4 hover:text-orange'
+	>
+		<Download size={16} aria-hidden='true' />
+		Download my CV (PDF)
 	</a>
 	<div class='mt-6 flex flex-row items-center justify-center gap-6'>
 		<Social />

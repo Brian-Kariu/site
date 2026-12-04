@@ -29,7 +29,8 @@
 		"linkedin": "http://www.linkedin.com/in/brian-kariu-43b328229",
 		"github": "https://github.com/Brian-Kariu",
 		"mail": "mailto:waiganjo.brian@gmail.com",
-		"blog": "https://www.brian-kariu.me/blog"
+		"blog": "https://www.brian-kariu.me/blog",
+		"cv": "/brian-kariu-cv.pdf"
 	},
 	"skills": [
 		"Python",
@@ -46,30 +47,93 @@
 	"experience": [
 		{
 			"company": "Savannah Informatics",
-			"role": "data engineer",
-			"experience": "Headed a team of data engineers and spearheaded 3 projects end to end. Developed a semantic layer enabling data commercialization through APIs, boosting revenue by 7%. Architected LLM-driven consultation modules using achieving 40% user adoption for the company products. Designed and deployed 3+ microservices in Django handling 5k reqs/min using Kubernetes. Maintained data pipeline infrastructure with a 99.9% SLA.",
-			"year": ["July 2022", "Present"],
-			"techstacks": ["airflow", "django"]
+			"role": "Data Engineer",
+			"location": "Nairobi, Kenya",
+			"year": ["Jul 2022", "Present"],
+			"projects": [
+				{
+					"name": "Unified Data Layer",
+					"description": "multi-tenant analytics platform over clinical and financial (RCM) healthcare data.",
+					"bullets": [
+						"Architected reusable connectors ingesting many sources, a mapping layer that produces golden data, and dbt/FHIR marts exposed through Cube.js APIs, serving 1,200+ metrics to multiple tenants.",
+						"Operated 200+ Apache Airflow ELT pipelines at 99.9% SLA with Airbyte ingestion, writing raw ANSI SQL in dbt on BigQuery and ClickHouse and raw PostgreSQL for legacy ingestion.",
+						"Led a cross-functional team of analysts and engineers to ship a standalone analytics product; its semantic data API grew product revenue by 7%.",
+						"Rewrote the clinical FHIR analytics with Claude Code so it can switch between FHIR R4 and R5."
+					]
+				},
+				{
+					"name": "Platform & AI Services",
+					"description": "backend services behind patient registration and patient-screening recommendations.",
+					"bullets": [
+						"Designed and deployed Python (Django) microservices on Kubernetes handling 2k requests/min, including an event-driven NATS service on the core path of patient-profile creation.",
+						"Architected LLM-driven services with LangChain and a Milvus vector store, reaching 40% user adoption, and built a production agent that recommends patient screenings."
+					]
+				},
+				{
+					"name": "Infrastructure & Reliability",
+					"description": "cloud, delivery and observability for services and pipelines.",
+					"bullets": [
+						"Migrated data infrastructure to AWS with Terraform, cutting infrastructure costs by 40%.",
+						"Ran GitOps delivery to Kubernetes with GitLab CI, Argo CD and Helm, plus Ansible for legacy VMs.",
+						"Built telemetry with Prometheus and the Grafana LGTM stack, and tuned PostgreSQL and warehouse workloads with indexing, partitioning and query tuning."
+					]
+				}
+			],
+			"techstacks": [
+				"Python",
+				"Go",
+				"Django",
+				"NATS",
+				"Airflow",
+				"dbt",
+				"BigQuery",
+				"ClickHouse",
+				"PostgreSQL",
+				"AWS",
+				"Terraform",
+				"Kubernetes",
+				"Argo CD",
+				"GitLab CI",
+				"LangChain",
+				"Milvus"
+			]
 		},
 		{
 			"company": "Vorane Studios",
-			"role": "software engineer",
-			"experience": "Migrated to automated deployments for our tech stack. Created an online learning platform tailored for medical professionals that led to increased revenue for the company.",
-			"year": ["2021", "2022"],
+			"role": "Software Engineer",
+			"location": "Nairobi, Kenya",
+			"year": ["Oct 2021", "Jun 2022"],
+			"projects": [
+				{
+					"name": "Digital Health Education Platform",
+					"description": "education platform for medical professionals.",
+					"bullets": ["Built and shipped the platform, designing its backend services and APIs."]
+				}
+			],
 			"techstacks": ["django"]
 		},
 		{
 			"company": "Weza Ventures",
-			"role": "software engineer",
-			"experience": "Conducted comprehensive software testing on various systems",
-			"year": ["2020", "2021"],
+			"role": "Software Engineering",
+			"location": "Nairobi, Kenya",
+			"year": ["Jan 2020", "Jun 2020"],
+			"projects": [
+				{
+					"name": "Loanbee",
+					"description": "mobile lending product (fintech).",
+					"bullets": [
+						"Built and tested APIs for accounting and financial system integrations, ensuring secure, reliable data exchange between platforms."
+					]
+				}
+			],
 			"techstacks": ["django"]
 		},
 		{
-			"company": "Jomo Kenyatta University",
+			"company": "Jomo Kenyatta University of Agriculture & Technology",
 			"role": "Bachelor in Information Technology",
-			"experience": "Studied fundamentals in computer science",
-			"year": ["2017", "2021"],
+			"location": "Kenya",
+			"year": ["Sep 2017", "Nov 2021"],
+			"projects": [],
 			"techstacks": []
 		}
 	],
