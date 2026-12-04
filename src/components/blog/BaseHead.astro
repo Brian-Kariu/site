@@ -26,6 +26,21 @@ import { AstroFont } from 'astro-font'
 <meta charset='utf-8' />
 <meta name='viewport' content='width=device-width,initial-scale=1' />
 <meta name='color-scheme' content='light dark' />
+<!-- The site has its own dark theme: stop Dark Reader from re-darkening light mode. -->
+<meta name='darkreader-lock' />
+<script is:inline>
+	// Declare only the active scheme, so browsers that force dark pages leave light mode white.
+	;(() => {
+		const root = document.documentElement
+		const sync = () =>
+			document
+				.querySelector('meta[name="color-scheme"]')
+				?.setAttribute('content', root.classList.contains('dark') ? 'dark' : 'only light')
+		sync()
+		new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] })
+		document.addEventListener('astro:after-swap', sync)
+	})()
+</script>
 <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
 <meta name='generator' content={Astro.generator} />
 
