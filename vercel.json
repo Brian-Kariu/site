@@ -18,12 +18,12 @@
 		},
 		{
 			"source": "/blog/post/atomic-habits",
-			"destination": "/blog/Books/Atomic-Habits",
+			"destination": "/blog/books/atomic-habits",
 			"permanent": true
 		},
 		{
 			"source": "/blog/post/atomic-habits/",
-			"destination": "/blog/Books/Atomic-Habits",
+			"destination": "/blog/books/atomic-habits",
 			"permanent": true
 		}
 	],
