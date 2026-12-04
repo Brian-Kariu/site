@@ -16,13 +16,13 @@ interface Props {
 const { category, description, title, repo, link, tags } = Astro.props
 
 const linkClass =
-	'flex items-center gap-1.5 2xs:gap-2 px-2.5 2xs:px-3 xs:px-4 py-1.5 2xs:py-2 text-black text-xs 2xs:text-sm font-bold border-2 border-black shadow-[4px_4px_0px_0px_#000] transform transition-transform hover:-translate-y-1 hover:shadow-lg'
+	'flex items-center gap-1.5 2xs:gap-2 px-2.5 2xs:px-3 xs:px-4 py-1.5 2xs:py-2 text-black text-xs 2xs:text-sm font-bold border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] transform transition-transform hover:-translate-y-1 hover:shadow-lg'
 ---
 
 <article class='w-full h-full'>
 	<Card className='w-full h-full flex flex-col bg-card-foreground dark:bg-card transform transition-transform hover:scale-105'>
 		<CardHeader>
-			<h3 class='text-base 2xs:text-lg xs:text-xl text-orange dark:text-destructive'>{title}</h3>
+			<h3 class='text-base 2xs:text-lg xs:text-xl font-bold capitalize text-orange'>{title}</h3>
 			<code class='text-xs dark:text-white'>{category}</code>
 		</CardHeader>
 		<CardContent className='flex-1'>
@@ -30,7 +30,7 @@ const linkClass =
 			<ul class='flex flex-wrap gap-1.5 2xs:gap-2 mb-3 2xs:mb-4' aria-label='Technologies'>
 				{tags.map((tech) => (
 					<li>
-						<Badge className='flex justify-center bg-yellow-200 dark:bg-yellow-600 text-black dark:text-white text-[10px] 2xs:text-xs text-center px-1.5 2xs:px-2'>
+						<Badge className='flex justify-center bg-yellow-200 text-black text-[10px] 2xs:text-xs text-center px-1.5 2xs:px-2'>
 							{tech}
 						</Badge>
 					</li>

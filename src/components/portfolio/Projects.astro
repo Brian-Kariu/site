@@ -1,44 +1,62 @@
 ---
 import Card from '@/components/portfolio/ui/Card'
+import FeaturedCard from '@/components/portfolio/ui/FeaturedCard'
+import SectionHeading from '@/components/portfolio/ui/SectionHeading'
 import data from '@/data/data.json'
 
 const githubRepos = `${data.links.github}?tab=repositories`
-const projects = data.projects
+const featured = data.projects.filter((project) => project.featured)
+const others = data.projects.filter((project) => !project.featured)
 ---
 
 <section
 	data-testid='projects'
 	id='projects'
-	class='z-50 scroll-mt-6 mx-auto w-full 2xs:w-11/12 py-8 2xs:py-10 xs:py-12 sm:py-16 md:py-20 lg:py-24 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 bg-white dark:bg-background flex flex-col items-center justify-center'
+	class='relative z-10 scroll-mt-6 py-12 sm:py-16 px-2 2xs:px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12'
 >
-	<div
-		class='w-full max-w-4xl bg-white border-2 2xs:border-4 border-black dark:bg-background
-                            shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] 2xs:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]
-                            transform hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]
-                            transition-all duration-300 p-3 2xs:p-4 sm:p-6 md:p-8 mb-6 2xs:mb-8 sm:mb-10 md:mb-12'
-	>
-		<h2 class='z-50 text-xl 2xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-black text-center dark:text-white'>
-			Projects 🚀
-		</h2>
-	</div>
-	<div class='z-50 mb-6 2xs:mb-8 sm:mb-10 md:mb-12 w-full 2xs:w-11/12 max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 2xs:gap-4 sm:gap-6 md:gap-8 justify-center items-stretch'>
-		{projects.map((project) => (
-			<Card
+	<SectionHeading
+		title='Projects 🚀'
+		subtitle='Open-source tools I build and maintain, from LLM tooling for Django to CLIs in Go.'
+	/>
+	<div class='mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8'>
+		{featured.map((project) => (
+			<FeaturedCard
 				title={project.title}
 				category={project.category}
-				repo={project.repo}
-				link={project.link}
 				description={project.description}
 				tags={project.tags}
+				repo={project.repo}
+				link={project.link}
+				install={project.install}
 			/>
 		))}
 	</div>
+
+	{others.length > 0 && (
+		<div class='mx-auto mt-12 w-full max-w-6xl'>
+			<h3 class='mb-5 text-center text-lg sm:text-xl font-bold text-black dark:text-white'>
+				More projects
+			</h3>
+			<div class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
+				{others.map((project) => (
+					<Card
+						title={project.title}
+						category={project.category}
+						repo={project.repo}
+						link={project.link}
+						description={project.description}
+						tags={project.tags}
+					/>
+				))}
+			</div>
+		</div>
+	)}
+
 	<a
 		href={githubRepos}
 		target='_blank'
 		rel='noopener noreferrer'
-		class='z-50 flex flex-row items-center justify-center text-sm sm:text-base text-black hover:text-orange dark:text-white dark:hover:text-orange transition-colors duration-300'
-		aria-label='View all repositories on GitHub'
+		class='mx-auto mt-10 flex w-fit flex-row items-center justify-center text-sm sm:text-base text-black hover:text-orange dark:text-white dark:hover:text-orange transition-colors duration-300'
 	>
 		View all projects on GitHub
 		<svg

@@ -26,6 +26,9 @@ export default defineConfig({
 		}
 	},
 	base: '/',
+	redirects: {
+		'/portfolio': '/'
+	},
 	markdown: {
 		processor: unified({ remarkPlugins: [remarkReadingTime] }),
 		drafts: true,
